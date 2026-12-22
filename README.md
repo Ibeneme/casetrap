@@ -49,6 +49,7 @@ By default `@/` and `~/` are tried as both `src/` and the top of the repository.
 
 ## Limits
 
+- Paths such as `/logo.png` are looked up in `public/`, `static/` and the top of the repository.
 - Run it from the top of a git repository. It checks files git knows about, so `git add` new files first.
 - It does not read aliases from `tsconfig.json`. Use `--alias` for those.
 - Imports that match nothing at all are left to your compiler.

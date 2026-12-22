@@ -109,3 +109,21 @@ fn bad_input_is_an_error() {
     assert_eq!(repo.run(&["--alias", "oops"]).0, 2);
     assert_eq!(repo.run(&["missing-folder"]).0, 2);
 }
+
+#[test]
+fn finds_public_images_with_the_wrong_case() {
+    let repo = Repo::new(&[
+        (
+            "src/App.jsx",
+            "<img src=\"/img/logo.png\" />\n<img src=\"/img/Hero.png\" />\n<a href=\"/about\">x</a>\n",
+        ),
+        ("public/img/Logo.png", ""),
+        ("public/img/Hero.png", ""),
+    ]);
+    let (code, text) = repo.run(&[]);
+    assert!(
+        code == 1 && text.contains("src/App.jsx:1  '/img/logo.png' but the file is public/img/Logo.png"),
+        "{text}"
+    );
+    assert_eq!(text.lines().count(), 2, "{text}");
+}

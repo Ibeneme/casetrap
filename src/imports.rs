@@ -7,7 +7,8 @@ const READABLE: &[&str] = &[
 const TRIED: &[&str] =
     &["ts", "tsx", "d.ts", "js", "jsx", "mjs", "cjs", "json", "vue", "svelte", "css", "scss", "sass", "less"];
 /// What may stand right before a quoted path for it to be an import.
-const KEYWORDS: &[&str] = &["from", "import", "require(", "import(", "@import", "@use", "@forward", "url("];
+const KEYWORDS: &[&str] =
+    &["from", "import", "require(", "import(", "@import", "@use", "@forward", "url(", "src=", "href="];
 
 pub fn can_read(path: &str) -> bool {
     let name = path.rsplit('/').next().unwrap_or(path);
@@ -51,6 +52,11 @@ pub fn resolve(file: &str, target: &str, aliases: &[(String, String)]) -> Vec<St
     let mut bases = Vec::new();
     if target.starts_with("./") || target.starts_with("../") || target == "." || target == ".." {
         bases.extend(join(folder, target));
+    } else if target.starts_with('/') && !target.starts_with("//") {
+        // Web frameworks serve these folders from the top of the site.
+        for folder in ["public", "static", ""] {
+            bases.extend(join(folder, target));
+        }
     } else {
         for (from, to) in aliases {
             if let Some(rest) = target.strip_prefix(from.as_str()) {
