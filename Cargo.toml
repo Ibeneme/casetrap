@@ -1,0 +1,18 @@
+[package]
+name = "casetrap"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Finds file name case mistakes that work on Mac and Windows but break on Linux."
+license = "MIT"
+authors = ["Ibeneme Ikenna"]
+repository = "https://github.com/Ibeneme/casetrap"
+readme = "README.md"
+keywords = ["case", "import", "filename", "lint", "ci"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+
+[profile.release]
+strip = true
+lto = true
